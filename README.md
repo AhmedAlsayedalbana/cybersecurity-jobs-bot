@@ -141,6 +141,20 @@ In **Settings → Secrets and variables → Actions**, add:
 | `SERPAPI_KEY` | Optional | Google Intelligence source |
 | `LINKEDIN_COOKIES` | Optional | LinkedIn scraping cookies |
 
+#### Optional US remote source
+
+The [Jobs API](https://thejobsapi.com/) source is off by default. It checks
+one page of up to 25 US remote postings with “security” in the title per run.
+US remote roles can have residency restrictions. The usual relevance, date
+and duplicate checks still apply.
+
+- **Try with free sample jobs:** set the Actions variable `THEJOBSAPI_MODE`
+  to `sample`. The 500 US postings refresh daily and may have no matches.
+  No key is sent. Use the workflow's dry run to avoid sending alerts.
+- **Connect your account:** set the variable to `account` and add the
+  `THEJOBSAPI_KEY` secret. This uses account credits on each enabled run
+  and respects `ALLOW_API_KEY_SOURCES`. Remove the mode variable to disable.
+
 ### 2. Run manually first (seed mode)
 
 Use **Actions → Run workflow → seed_mode: true** to mark existing jobs as seen

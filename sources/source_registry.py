@@ -49,6 +49,7 @@ from sources.tech_boards import fetch_tech_boards
 from sources.recruitment_agencies import fetch_recruitment_agencies
 from sources.arab_careers import fetch_arab_careers
 from sources.marketplace_sources import PUBLIC_SPECS, fetcher_for
+from sources.thejobsapi import fetch_thejobsapi
 from sources.remote_feeds import fetch_remote_feeds
 from sources.official_careers import OFFICIAL_SOURCES, fetcher_for as official_fetcher_for
 from sources.priority_sources import (
@@ -178,6 +179,13 @@ def _build_specs() -> list[SourceSpec]:
             fetch_remote_feeds, config.source_priority("remote_feeds", 82), "remote", "silver",
             recency_required=True, allow_empty_runs=True, supports_geo_hint=True,
             source_timeout_seconds=40),
+
+        SourceSpec("thejobsapi", "The Jobs API", fetch_thejobsapi, 83, "remote", "silver",
+            recency_required=True, allow_empty_runs=True,
+            api_key_optional=config.THEJOBSAPI_MODE == "account",
+            enabled=config.THEJOBSAPI_MODE == "sample" or (
+                config.THEJOBSAPI_MODE == "account" and bool(config.THEJOBSAPI_KEY)
+            )),
 
         # ── TIER 7: Community ─────────────────────────────────────────────────
         SourceSpec("telegram_channels", "Telegram Channels",
