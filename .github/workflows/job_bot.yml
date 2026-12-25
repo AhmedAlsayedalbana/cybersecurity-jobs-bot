@@ -119,6 +119,8 @@ jobs:
           GOOGLE_CSE_API_KEY:  ${{ secrets.GOOGLE_CSE_API_KEY }}
           GOOGLE_CSE_CX:       ${{ secrets.GOOGLE_CSE_CX }}
           RAPIDAPI_KEY:        ${{ secrets.RAPIDAPI_KEY }}
+          THEJOBSAPI_MODE:     ${{ vars.THEJOBSAPI_MODE }}
+          THEJOBSAPI_KEY:      ${{ secrets.THEJOBSAPI_KEY }}
           ADZUNA_APP_ID:       ${{ secrets.ADZUNA_APP_ID }}
           ADZUNA_APP_KEY:      ${{ secrets.ADZUNA_APP_KEY }}
           FINDWORK_API_KEY:    ${{ secrets.FINDWORK_API_KEY }}

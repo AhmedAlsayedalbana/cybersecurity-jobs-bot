@@ -276,6 +276,8 @@ def get_topic_thread_id(channel_key: str) -> int | None:
 
 #  API Keys 
 RAPIDAPI_KEY     = os.getenv("RAPIDAPI_KEY", "")
+THEJOBSAPI_MODE = os.getenv("THEJOBSAPI_MODE", "").strip().lower()
+THEJOBSAPI_KEY = os.getenv("THEJOBSAPI_KEY", "").strip()
 ADZUNA_APP_ID    = os.getenv("ADZUNA_APP_ID", "")
 ADZUNA_APP_KEY   = os.getenv("ADZUNA_APP_KEY", "")
 FINDWORK_API_KEY = os.getenv("FINDWORK_API_KEY", "")
